@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf9fc">
+<title>Wishes · Jebin &amp; Neethu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf9fc;
+  --blush:#fdeaf1;
+  --petal:#f2a7c5;
+  --petal-deep:#dd6f9b;
+  --lilac:#e4d6f5;
+  --plum:#5e2445;
+  --plum-soft:#8a5a78;
+  --ink:#4d3346;
+  --gold:#c49a4a;
+  --gold-soft:#eedcae;
+  --line:rgba(196,154,74,.45);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;background:var(--cream)}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);
+  font-family:'Fraunces',Georgia,serif;font-weight:340;font-size:18px;line-height:1.6;font-optical-sizing:auto;
+  background:
+    radial-gradient(60vmax 60vmax at -10% -10%,rgba(242,167,197,.28),transparent 60%),
+    radial-gradient(55vmax 55vmax at 110% 20%,rgba(228,214,245,.7),transparent 60%),
+    radial-gradient(60vmax 60vmax at 50% 120%,rgba(253,234,241,.9),transparent 60%),
+    var(--cream);
+  padding:clamp(28px,6vw,60px) clamp(16px,4vw,40px) 130px;
+}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.script{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.1}
+
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto}
+
+/* header */
+header{text-align:center;padding-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--plum-soft);font-style:italic;font-size:1rem;padding:6px 4px;border-radius:999px;transition:color .3s,transform .4s var(--ease)}
+.back:hover{color:var(--plum);transform:translateX(-4px)}
+.back svg{width:18px;height:18px}
+h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3rem,10vw,5.4rem);color:var(--plum);margin:6px 0 0;line-height:1.05;opacity:0;transform:translateY(16px);animation:up 1.1s var(--ease) .1s forwards}
+.sub{font-style:italic;color:var(--plum-soft);font-size:1.1rem;margin:6px 0 0;opacity:0;animation:up 1s var(--ease) .35s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* banner */
+.banner{max-width:620px;margin:26px auto 0;background:linear-gradient(135deg,#fff,var(--blush));border:1px solid var(--petal);border-radius:22px;padding:16px 22px;text-align:center;color:var(--plum);font-style:italic;font-size:1.08rem;box-shadow:0 18px 40px -24px rgba(94,36,69,.4);animation:pop .9s var(--ease) both}
+.banner[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin:34px 0 40px}
+.search{position:relative;flex:1 1 300px;max-width:420px}
+.search input{width:100%;font:inherit;font-size:1.02rem;padding:13px 18px 13px 46px;border-radius:999px;border:1px solid var(--petal);background:rgba(255,255,255,.9);color:var(--ink);transition:box-shadow .3s,border-color .3s,background .3s}
+.search input:focus{outline:0;border-color:var(--petal-deep);box-shadow:0 0 0 4px rgba(242,167,197,.35);background:#fff}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--plum-soft);pointer-events:none}
+.pill{background:#fff;border:1px solid var(--petal);color:var(--plum);border-radius:999px;padding:11px 20px;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,#e88aae,var(--petal-deep));box-shadow:0 12px 26px -10px rgba(221,111,155,.7);min-height:46px;transition:transform .35s var(--ease),box-shadow .35s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(221,111,155,.85)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.9);color:var(--plum);border:1px solid var(--petal);box-shadow:none}
+
+/* wish grid: masonry via CSS columns */
+.wall{columns:3 300px;column-gap:26px}
+.card{break-inside:avoid;margin:0 0 26px;position:relative;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:24px;padding:30px 26px 22px;box-shadow:0 18px 40px -26px rgba(94,36,69,.35);transition:transform .6s var(--ease),box-shadow .6s var(--ease);opacity:0;transform:translateY(26px) rotate(var(--tilt,0deg));animation:cardIn .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes cardIn{to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}}
+.card:hover{transform:translateY(-6px) rotate(0deg);box-shadow:0 30px 50px -26px rgba(94,36,69,.45)}
+.card::before{content:"";position:absolute;inset:8px;border:1px dashed var(--gold-soft);border-radius:18px;pointer-events:none}
+.card .mark{position:absolute;top:14px;right:16px;color:var(--gold);font-size:1rem;opacity:.8}
+.card .msg{font-size:1.08rem;color:var(--ink);white-space:pre-wrap;word-wrap:break-word;margin:0 0 18px;position:relative}
+.card .from{font-family:'Pinyon Script',cursive;font-size:2rem;color:var(--plum);line-height:1;margin:0;position:relative}
+.card .when{font-style:italic;font-size:.92rem;color:#9b7f93;margin:6px 0 0;position:relative}
+.card.hide{display:none}
+
+/* states */
+.state{text-align:center;padding:60px 20px;color:var(--plum);font-style:italic;font-size:1.15rem}
+.state .big{display:block;font-size:2.6rem;margin-bottom:8px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.skeleton{break-inside:avoid;margin:0 0 26px;height:180px;border-radius:24px;background:linear-gradient(100deg,rgba(255,255,255,.4) 30%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.4) 70%);background-size:200% 100%;animation:shimmer 1.6s linear infinite;border:1px solid var(--line)}
+@keyframes shimmer{to{background-position:-200% 0}}
+.nomatch{text-align:center;font-style:italic;color:var(--plum-soft);padding:30px 0;column-span:all;display:none}
+.nomatch.show{display:block}
+
+/* floating buttons */
+.fab{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));z-index:55;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);border:1px solid var(--petal);color:var(--plum);box-shadow:0 14px 30px -12px rgba(94,36,69,.4);cursor:pointer;text-decoration:none;transition:transform .35s var(--ease);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.fab:hover{transform:translateY(-3px) scale(1.05)}
+.fab:active{transform:scale(.94)}
+.fab svg{width:22px;height:22px}
+.fab-left{left:max(18px,env(safe-area-inset-left))}
+.fab-right{right:max(18px,env(safe-area-inset-right))}
+.fab-right.playing svg{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fab-tip{position:absolute;bottom:64px;white-space:nowrap;font-size:.85rem;font-style:italic;background:var(--plum);color:#fff;padding:4px 12px;border-radius:999px;opacity:0;transform:translateY(4px);pointer-events:none;transition:all .35s var(--ease)}
+.fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:none}
+.fab-left .fab-tip{left:0}
+.fab-right .fab-tip{right:0}
+
+@media (max-width:560px){
+  .wall{columns:1}
+  .card{transform:none}
+}
+@media print{
+  .fab,.toolbar,.banner,#petals{display:none!important}
+  body{background:#fff;padding:0}
+  .card{break-inside:avoid;box-shadow:none;animation:none;opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .card{opacity:1;transform:none}
+  h1,.sub{opacity:1;transform:none}
+  #petals{display:none}
+}
+
+/* --- Snoozy theme --- */
+:root{--cream:#F6BE9A}
+html,body{background:#F6BE9A}
+body{font-family:Poppins,system-ui,sans-serif;font-weight:400;color:#5e2445;background:#F6BE9A!important}
+#props{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.prop{position:absolute}
+.prop i{display:block;width:100%;height:100%;background-repeat:no-repeat;animation:bob var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes bob{from{transform:translateY(-7px) rotate(-3deg)}to{transform:translateY(7px) rotate(3deg)}}
+h1{font-family:Poppins,sans-serif;font-weight:700;color:#fff;font-size:clamp(2.2rem,7vw,4.6rem);letter-spacing:-.01em;text-shadow:0 1px 6px rgba(90,70,40,.18)}
+.sub{color:#fff;font-style:normal;font-weight:500;text-shadow:0 1px 6px rgba(90,70,40,.18)}
+.search input{border:1.5px solid #fff;background:rgba(255,255,255,.35);color:#5e2445}
+.search input::placeholder{color:rgba(94,36,69,.6)}
+.search input:focus{border-color:#5e2445;background:rgba(255,255,255,.6);box-shadow:0 0 0 3px rgba(94,36,69,.2)}
+.pill{background:transparent;border:1.5px solid #fff;color:#fff;font-weight:600}
+.btn,.btn.ghost{background:#fff;color:#5e2445;border:0;box-shadow:0 8px 20px -8px rgba(60,40,90,.45);font-weight:600}
+.card{background:rgba(255,255,255,.78);border:0}
+.card::before{border-color:rgba(94,36,69,.18)}
+.card .mark{color:#5e2445}
+.card .msg{font-family:Poppins,sans-serif;font-size:1rem;color:#4d1c38}
+.card .from{font-family:Poppins,sans-serif;font-weight:700;font-size:1.05rem;color:#5e2445}
+.card .when{color:rgba(94,36,69,.65);font-style:normal;font-size:.82rem}
+.state,.nomatch{color:#5e2445;font-style:normal}
+.banner{background:#fff;border:0;color:#5e2445;font-style:normal}
+@media print{#props{display:none!important}body{background:#fff!important}h1,.sub{color:#5e2445;text-shadow:none}}
+</style>
+</head>
+<body>
+
+<div id="props" aria-hidden="true"></div>
+
+<div class="page">
+
+<header>
+    <h1>Wishes for Jebin &amp; Neethu</h1>
+  <p class="sub">Every blessing shared for the couple</p>
+</header>
+
+<div class="banner" id="banner" hidden>Thank you! Your wish has been added 💕</div>
+
+<div class="toolbar">
+  <label class="search">
+    <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search wishes</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search by name or message" autocomplete="off">
+  </label>
+  <span class="pill" id="count">Loading…</span>
+  <button class="btn ghost" type="button" id="printBtn">Save as PDF</button>
+</div>
+
+<div class="wall" id="wall" aria-live="polite"></div>
+<p class="nomatch" id="nomatch">No wishes match your search.</p>
+
+</div>
+
+
+<script>
+/* =====================================================
+   SETTINGS — must match WISHES_API in snoozy.html
+   ===================================================== */
+const WISHES_API = "https://script.google.com/macros/s/AKfycbyJ0TH9oUSqhfKepCoDqDI8bJGZWQDa4ZkcgBYAjdxS0fkZbgkxxPmKGPApDlOrN8i5/exec";
+
+const $ = id => document.getElementById(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- sent banner ---------- */
+if (new URLSearchParams(location.search).get("sent")){
+  $("banner").hidden = false;
+  history.replaceState(null, "", location.pathname);
+}
+
+/* ---------- render wishes ---------- */
+const wall = $("wall");
+let allCards = [];
+const TILTS = [-1.2, .8, -.6, 1.1, -.9, .5, 1.3, -.4];
+
+function makeCard(w, i){
+  const el = document.createElement("article");
+  el.className = "card";
+  el.style.setProperty("--tilt", (reduceMotion ? 0 : TILTS[i % TILTS.length]) + "deg");
+  el.style.setProperty("--d", (Math.min(i, 12) * 0.08) + "s");
+  el.dataset.search = ((w.name || "") + " " + (w.message || "")).toLowerCase();
+
+  const mark = document.createElement("span"); mark.className = "mark"; mark.textContent = "❦";
+  const msg = document.createElement("div"); msg.className = "msg"; msg.textContent = w.message || "";
+  const from = document.createElement("p"); from.className = "from"; from.textContent = w.name || "Guest";
+  const when = document.createElement("p"); when.className = "when";
+  const dt = w.timestamp ? new Date(w.timestamp) : null;
+  if (dt && !isNaN(dt)) when.textContent = dt.toLocaleDateString(undefined, { day:"numeric", month:"long", year:"numeric" });
+  el.append(mark, msg, from, when);
+  return el;
+}
+
+function setState(html){
+  wall.innerHTML = '<div class="state" style="column-span:all"><span class="big">💐</span>' + html + '</div>';
+}
+
+function updateCount(){
+  const shown = allCards.filter(c => !c.classList.contains("hide")).length;
+  const total = allCards.length;
+  $("count").textContent = total === 0 ? "No wishes yet"
+    : (shown === total ? total + (total === 1 ? " wish" : " wishes") : shown + " of " + total);
+  $("nomatch").classList.toggle("show", total > 0 && shown === 0);
+}
+
+async function loadWishes(){
+  if (!WISHES_API){
+    $("count").textContent = "Not connected";
+    setState("Wishes will appear here once the site is connected to the guest book.");
+    return;
+  }
+  wall.innerHTML = [0,1,2].map(() => '<div class="skeleton"></div>').join("");
+  try{
+    const r = await fetch(WISHES_API + "?action=list", { cache: "no-store" });
+    const data = await r.json();
+    wall.textContent = "";
+    if (!data.length){
+      $("count").textContent = "No wishes yet";
+      setState("No wishes yet. Be the first to send one ✨");
+      return;
+    }
+    allCards = data.map((w, i) => { const c = makeCard(w, i); wall.appendChild(c); return c; });
+    updateCount();
+  }catch(err){
+    $("count").textContent = "Wishes";
+    setState("Sorry, the wishes could not be loaded right now. Please refresh the page.");
+  }
+}
+loadWishes();
+
+/* ---------- search (live filter) ---------- */
+$("search").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  allCards.forEach(c => c.classList.toggle("hide", q !== "" && !c.dataset.search.includes(q)));
+  updateCount();
+});
+
+/* ---------- save as PDF ---------- */
+$("printBtn").addEventListener("click", () => window.print());
+
+/* ---------- floating plush props (same art + motion as the invitation) ---------- */
+(function(){
+  const IMG='https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url='+encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261130_135559_856b3668-904c-409a-a9ab-77fbca16ac06.png');
+  const B={star:[1276,326,498,466],cloud:[178,1230,730,516],bow:[1158,1204,700,576]};
+  // item, left%, top%, width(px at desktop), blur
+  const P=[['star',7,13,90],['bow',80,11,130],['cloud',3,56,130],['bow',84,66,150],['star',90,40,80],['cloud',72,84,140],
+          ['star',-3,76,260,1],['cloud',90,-3,200,1]];
+  const box=document.getElementById('props'),k=Math.min(1,Math.max(.5,innerWidth/1100)),els=[];
+  P.forEach(([it,l,t,w,blur])=>{
+    const [bx,by,bw,bh]=B[it],W=w*k,sc=W/bw,e=document.createElement('div'),i=document.createElement('i');
+    e.className='prop';Object.assign(e.style,{left:l+'%',top:t+'%',width:W+'px',height:bh*sc+'px'});if(blur)e.style.filter='blur(9px)';
+    Object.assign(i.style,{backgroundImage:'url("'+IMG+'")',backgroundSize:2048*sc+'px '+2048*sc+'px',backgroundPosition:-bx*sc+'px '+-by*sc+'px',
+      '--d':(3.2+Math.random()*1.8).toFixed(2)+'s','--dl':(-Math.random()*4).toFixed(2)+'s'});
+    e.appendChild(i);box.appendChild(e);els.push(e);
+  });
+  if(!reduceMotion)els.forEach((e,j)=>e.animate([{transform:'translateX('+(innerWidth*(.35+.04*j))+'px)'},{transform:'none'}],{duration:900,delay:60*j,easing:'cubic-bezier(0.22,0.8,0.3,1)',fill:'backwards'}));
+})();
+</script>
+</body>
+</html>
